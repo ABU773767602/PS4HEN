@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)https://ps-two-delta.vercel.app/index.html#bar -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الــتــرا ســتــور | PSFree 9.00</title>
+    <link href="./الــتــرا ســتــور _ PSFree 9.00_files/css2" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #00adef;
+            --blue-dim: rgba(0, 173, 239, 0.15);
+            --green: #00ff88;
+            --white: #e8f4ff;
+            --darker: #02060e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: var(--darker);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(0,100,180,0.09) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,173,239,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(0,50,120,0.12) 0%, transparent 60%);
+            color: var(--white);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شبكة خلفية */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,173,239,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,173,239,0.035) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* جسيمات */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: var(--blue);
+            border-radius: 50%;
+            animation: float linear infinite;
+            opacity: 0;
+        }
+        @keyframes float {
+            0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10%  { opacity: 0.7; }
+            90%  { opacity: 0.3; }
+            100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+        }
+
+        /* ============================================
+           المحتوى الرئيسي
+           - لا max-width ثابت
+           - العرض يتمدد مع الشاشة
+           - الأحجام تعتمد على clamp()
+        ============================================ */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(16px, 3vh, 36px);
+            padding: clamp(16px, 3vw, 40px);
+            animation: fadeIn 1s ease both;
+            width: min(92vw, 820px);   /* يتمدد حتى 820px أو 92% من الشاشة */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ الشعار ============ */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2.5vw, 30px);
+            direction: ltr;
+            animation: fadeIn 0.8s ease 0.2s both;
+        }
+
+        .logo-bs-icon {
+            flex-shrink: 0;
+            /* الحجم يتكيف مع العرض */
+            width:  clamp(120px, 16vw, 200px);
+            height: clamp(80px,  11vw, 140px);
+            filter:
+                drop-shadow(0px 5px 0px rgba(0,0,0,0.95))
+                drop-shadow(3px 8px 10px rgba(0,0,0,0.8))
+                drop-shadow(0 0 14px rgba(0,173,239,0.12));
+        }
+
+        .logo-divider {
+            width: 2px;
+            height: clamp(55px, 8vh, 90px);
+            background: linear-gradient(to bottom, transparent, var(--blue), transparent);
+            opacity: 0.55;
+            flex-shrink: 0;
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .logo-arabic {
+            font-size: clamp(1.7rem, 4vw, 3rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 24px rgba(0,173,239,0.45);
+            direction: rtl;
+            white-space: nowrap;
+        }
+        .logo-arabic span { color: var(--blue); }
+
+        .logo-english {
+            font-size: clamp(0.8rem, 1.4vw, 1.2rem);
+            font-weight: 700;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: clamp(2px, 0.4vw, 4px);
+            text-transform: uppercase;
+            margin-top: clamp(3px, 0.5vh, 8px);
+            font-family: Georgia, serif;
+            white-space: nowrap;
+        }
+
+        /* ============ بطاقة الإصدار ============ */
+        .exploit-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--blue-dim);
+            border: 1px solid rgba(0,173,239,0.35);
+            border-radius: 30px;
+            padding: clamp(6px, 1vh, 11px) clamp(14px, 2.5vw, 26px);
+            font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: 1px;
+            animation: fadeIn 0.8s ease 0.4s both;
+            white-space: nowrap;
+        }
+        .exploit-badge::before {
+            content: '';
+            width: 9px; height: 9px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--green);
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.45; transform: scale(0.75); }
+        }
+
+        /* ============ صندوق الطرفية ============ */
+        .terminal-box {
+            width: 100%;
+            background: rgba(0,0,0,0.78);
+            border: 1px solid rgba(0,173,239,0.28);
+            border-radius: 14px;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease 0.6s both, borderGlow 4s ease-in-out infinite;
+        }
+        @keyframes borderGlow {
+            0%, 100% { box-shadow: 0 0 35px rgba(0,173,239,0.07), inset 0 1px 0 rgba(255,255,255,0.04); }
+            50%       { box-shadow: 0 0 60px rgba(0,173,239,0.16), inset 0 1px 0 rgba(255,255,255,0.04); }
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: clamp(8px,1.2vh,13px) clamp(12px,1.8vw,18px);
+            background: rgba(0,173,239,0.07);
+            border-bottom: 1px solid rgba(0,173,239,0.16);
+        }
+        .terminal-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .terminal-dot.red    { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green  { background: #28c840; }
+
+        .terminal-title {
+            margin-right: auto;
+            font-size: clamp(0.65rem, 1vw, 0.82rem);
+            color: rgba(255,255,255,0.38);
+            font-family: monospace;
+            letter-spacing: 1.5px;
+        }
+
+        @font-face {
+            font-family: 'logging';
+            src: url('fonts/LiberationMono-Regular.ttf');
+        }
+
+        #console {
+            font-family: 'logging', 'Courier New', monospace;
+            color: #00ff88;
+            font-size: clamp(11px, 1.3vw, 14px);
+            padding: clamp(12px,1.8vh,18px) clamp(14px,2vw,20px);
+            margin: 0;
+            min-height: clamp(140px, 20vh, 220px);
+            max-height: clamp(180px, 26vh, 260px);
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-align: left;
+            line-height: 1.75;
+            direction: ltr;
+        }
+        #console::-webkit-scrollbar { width: 4px; }
+        #console::-webkit-scrollbar-track { background: transparent; }
+        #console::-webkit-scrollbar-thumb { background: rgba(0,173,239,0.3); border-radius: 2px; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px; height: 14px;
+            background: var(--green);
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* ============ تذييل ============ */
+        .footer {
+            text-align: center;
+            font-size: clamp(0.82rem, 1.3vw, 1rem);
+            color: rgba(255,255,255,0.72);
+            line-height: 1.9;
+            animation: fadeIn 0.8s ease 0.9s both;
+        }
+        .footer a { color: rgba(0,173,239,0.5); text-decoration: none; transition: color 0.2s; }
+        .footer a:hover { color: var(--blue); }
+        .footer-address { direction: rtl; margin-bottom: 3px; }
+
+        /* ============================================================
+           إخفاء العناصر التي يضيفها alert.mjs (iframes/divs مخفية)
+           نجعلها شفافة تماماً مع الحفاظ على وظيفتها كاملة
+        ============================================================ */
+        body > iframe {
+            opacity: 0 !important;
+            position: fixed !important;
+            bottom: -9999px !important;
+            left: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+        }
+        body > div:not(.main-content):not(.particles) {
+            opacity: 0 !important;
+            position: fixed !important;
+            bottom: -9999px !important;
+            left: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+        }
+        body > canvas,
+        body > object {
+            opacity: 0 !important;
+            position: fixed !important;
+            bottom: -9999px !important;
+            left: -9999px !important;
+        }
+    </style>
+
+    <script>
+        try {
+            if (window.applicationCache && window.applicationCache.status === 0) {
+                window.location.replace("cache.html");
+            }
+        } catch(e) {}
+    </script>
+</head>
+<body>
+
+    <div class="particles" id="particles"><div class="particle" style="left: 8.85569%; width: 1.00019px; height: 3.74468px; animation-duration: 20.9155s; animation-delay: 11.6617s; opacity: 0.0080239;"></div><div class="particle" style="left: 53.8731%; width: 2.83527px; height: 2.70821px; animation-duration: 23.1672s; animation-delay: 4.59633s; opacity: 0.119062;"></div><div class="particle" style="left: 28.8568%; width: 1.55206px; height: 3.34116px; animation-duration: 20.296s; animation-delay: 6.51044s; opacity: 0.283631;"></div><div class="particle" style="left: 64.2649%; width: 3.36627px; height: 1.73612px; animation-duration: 21.6926s; animation-delay: 9.90094s; opacity: 0.499896;"></div><div class="particle" style="left: 15.94%; width: 3.09043px; height: 3.84682px; animation-duration: 11.7406s; animation-delay: 3.89605s; opacity: 0.493993;"></div><div class="particle" style="left: 55.3221%; width: 3.14894px; height: 3.13174px; animation-duration: 16.4259s; animation-delay: 9.21437s; opacity: 0.247352;"></div><div class="particle" style="left: 80.911%; width: 3.83876px; height: 3.5256px; animation-duration: 15.0567s; animation-delay: 2.51792s; opacity: 0.158885;"></div><div class="particle" style="left: 41.4843%; width: 2.40126px; height: 1.27432px; animation-duration: 14.8565s; animation-delay: 1.58353s; opacity: 0.384821;"></div><div class="particle" style="left: 38.799%; width: 2.47229px; height: 3.5709px; animation-duration: 16.4289s; animation-delay: 10.1785s; opacity: 0.0324905;"></div><div class="particle" style="left: 23.9341%; width: 3.55734px; height: 3.43409px; animation-duration: 21.2727s; animation-delay: 3.67291s; opacity: 0.0865967;"></div><div class="particle" style="left: 77.5385%; width: 2.88477px; height: 3.37175px; animation-duration: 24.8192s; animation-delay: 3.90443s; opacity: 0.147134;"></div><div class="particle" style="left: 3.50444%; width: 1.05143px; height: 3.19894px; animation-duration: 15.5181s; animation-delay: 9.68255s; opacity: 0.166877;"></div><div class="particle" style="left: 79.9365%; width: 2.50342px; height: 2.58027px; animation-duration: 20.0989s; animation-delay: 9.00158s; opacity: 0.510551;"></div><div class="particle" style="left: 73.012%; width: 1.26979px; height: 1.08482px; animation-duration: 23.0808s; animation-delay: 10.9656s; opacity: 0.359599;"></div><div class="particle" style="left: 16.5969%; width: 3.18863px; height: 2.48167px; animation-duration: 14.925s; animation-delay: 7.80915s; opacity: 0.518828;"></div><div class="particle" style="left: 55.2908%; width: 1.28719px; height: 2.6466px; animation-duration: 12.8886s; animation-delay: 0.404752s; opacity: 0.0779702;"></div><div class="particle" style="left: 30.7686%; width: 1.40199px; height: 2.44249px; animation-duration: 17.8552s; animation-delay: 1.2388s; opacity: 0.406142;"></div><div class="particle" style="left: 77.9739%; width: 2.36115px; height: 1.32412px; animation-duration: 12.446s; animation-delay: 3.14076s; opacity: 0.104586;"></div><div class="particle" style="left: 87.1683%; width: 1.87948px; height: 1.76446px; animation-duration: 14.2569s; animation-delay: 4.91535s; opacity: 0.468362;"></div><div class="particle" style="left: 88.2899%; width: 3.66114px; height: 3.55691px; animation-duration: 24.7255s; animation-delay: 0.696253s; opacity: 0.50495;"></div><div class="particle" style="left: 28.0558%; width: 2.47845px; height: 1.92789px; animation-duration: 21.0228s; animation-delay: 9.72071s; opacity: 0.399971;"></div><div class="particle" style="left: 61.2817%; width: 1.11407px; height: 1.89458px; animation-duration: 16.9792s; animation-delay: 9.50534s; opacity: 0.433587;"></div><div class="particle" style="left: 59.538%; width: 3.53934px; height: 3.34044px; animation-duration: 16.378s; animation-delay: 7.43823s; opacity: 0.365502;"></div><div class="particle" style="left: 18.6788%; width: 3.42033px; height: 2.09001px; animation-duration: 12.1012s; animation-delay: 5.10838s; opacity: 0.137655;"></div><div class="particle" style="left: 35.2096%; width: 3.40408px; height: 1.23763px; animation-duration: 15.1913s; animation-delay: 8.40926s; opacity: 0.0821417;"></div><div class="particle" style="left: 56.6849%; width: 3.70743px; height: 3.13226px; animation-duration: 11.0401s; animation-delay: 7.36507s; opacity: 0.51268;"></div><div class="particle" style="left: 72.2842%; width: 1.21196px; height: 3.69009px; animation-duration: 24.8513s; animation-delay: 3.00027s; opacity: 0.354757;"></div><div class="particle" style="left: 1.9009%; width: 3.90966px; height: 2.90497px; animation-duration: 18.723s; animation-delay: 11.9996s; opacity: 0.563655;"></div><div class="particle" style="left: 64.2234%; width: 3.27946px; height: 2.01072px; animation-duration: 23.0914s; animation-delay: 3.53599s; opacity: 0.232192;"></div><div class="particle" style="left: 4.71102%; width: 2.27455px; height: 1.95018px; animation-duration: 13.6579s; animation-delay: 2.4721s; opacity: 0.245198;"></div></div>
+
+    <div class="main-content">
+
+        <!-- ======== الشعار ======== -->
+        <div class="logo-wrapper">
+
+            <!--
+                SVG يستخدم viewBox متغير + preserveAspectRatio
+                الحجم الفعلي يتحكم فيه CSS عبر clamp()
+            -->
+            <svg class="logo-bs-icon" viewBox="0 0 155 105" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <lineargradient id="gBS" x1="0%" y1="0%" x2="15%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"></stop>
+                        <stop offset="22%" stop-color="#e0e0e0"></stop>
+                        <stop offset="50%" stop-color="#888888"></stop>
+                        <stop offset="78%" stop-color="#2a2a2a"></stop>
+                        <stop offset="100%" stop-color="#050505"></stop>
+                    </lineargradient>
+                    <lineargradient id="gGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"></stop>
+                        <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08"></stop>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+                    </lineargradient>
+                    <lineargradient id="gPlay" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00ccff"></stop>
+                        <stop offset="100%" stop-color="#0044cc"></stop>
+                    </lineargradient>
+                    <filter id="fShadow3d" x="-10%" y="-10%" width="130%" height="140%">
+                        <fedropshadow dx="1" dy="2" stdDeviation="0" flood-color="#666" flood-opacity="0.4"></fedropshadow>
+                        <fedropshadow dx="2" dy="4" stdDeviation="1" flood-color="#222" flood-opacity="0.7"></fedropshadow>
+                        <fedropshadow dx="4" dy="7" stdDeviation="4" flood-color="#000" flood-opacity="0.9"></fedropshadow>
+                    </filter>
+                    <filter id="fPlayGlow" x="-50%" y="-50%" width="200%" height="200%">
+                        <fegaussianblur stdDeviation="2.5" result="b"></fegaussianblur>
+                        <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+                    </filter>
+                    <clippath id="clipBS">
+                        <rect x="0" y="0" width="155" height="105"></rect>
+                    </clippath>
+                </defs>
+
+                <g clip-path="url(#clipBS)">
+                    <!-- ظل 3D -->
+                    <text x="6" y="83" font-family="&#39;Arial Black&#39;, &#39;Impact&#39;, sans-serif" font-weight="900" font-size="86" letter-spacing="-5" fill="#000" opacity="0.75" filter="url(#fShadow3d)">US</text>
+
+                    <!-- الطبقة الرئيسية -->
+                    <text x="2" y="80" font-family="&#39;Arial Black&#39;, &#39;Impact&#39;, sans-serif" font-weight="900" font-size="86" letter-spacing="-5" fill="url(#gBS)">US</text>
+
+                    <!-- البريق -->
+                    <text x="2" y="80" font-family="&#39;Arial Black&#39;, &#39;Impact&#39;, sans-serif" font-weight="900" font-size="86" letter-spacing="-5" fill="url(#gGloss)" opacity="0.55">US</text>
+
+                    <!-- زر التشغيل -->
+                    <circle cx="18" cy="96" r="8.5" fill="url(#gPlay)" filter="url(#fPlayGlow)"></circle>
+                    <circle cx="18" cy="96" r="8.5" fill="none" stroke="rgba(150,230,255,0.6)" stroke-width="1"></circle>
+                    <polygon points="15.5,92.8 15.5,99.2 22.5,96" fill="white" opacity="0.95"></polygon>
+                </g>
+            </svg>
+
+            <div class="logo-divider"></div>
+
+            <div class="logo-text-group">
+                <div class="logo-arabic">الــتــرا ســتــور <span> </span></div>
+                <div class="logo-english">ULTRA STORE</div>
+            </div>
+        </div>
+
+        <!-- بطاقة الإصدار -->
+        <div class="exploit-badge">
+            PSFree-Lapse Exploit Chain &nbsp;·&nbsp; PS4 FW 9.00
+        </div>
+
+        <!-- صندوق الطرفية -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <div class="terminal-title">ULTRA STORE</div>
+            </div>
+            <pre id="console">[+] Waiting for system...
+[+] Initializing ULTRA STORE Host...<span class="cursor"></span>STAGE: UAF SSV
+ssv_len: 0x50
+readyState now: complete
+readyState now: complete
+pop 0 came
+input blur came
+foo blur came
+pop 1 came
+foo blur came
+foo blur came
+foo blur came
+</pre>
+        </div>
+
+        <!-- تذييل -->
+        <div class="footer">
+            <div class="footer-address">
+                🏪 الــتــرا ســتــور | صنعاء — بيت بوس — شارع 24 المتفرع من شارع الخمسين — امام بنشر النعمان لخدمات السيارات — جوار جولة المحافضة - للتواصل 739777280-779777280-713777280
+            </div>
+            <div>
+                تصميم المهندس عــبــدالــنــاصــر الــبدد (773767602) &nbsp;|&nbsp;
+                <a href="https://ps-two-delta.vercel.app/about.html" data-jslicense="1">JavaScript License</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `
+                left: ${Math.random() * 100}%;
+                width: ${Math.random() * 3 + 1}px;
+                height: ${Math.random() * 3 + 1}px;
+                animation-duration: ${Math.random() * 15 + 10}s;
+                animation-delay: ${Math.random() * 12}s;
+                opacity: ${Math.random() * 0.6};
+            `;
+            container.appendChild(p);
+        }
+    </script>
+
+    <script type="module" src="./الــتــرا ســتــور _ PSFree 9.00_files/alert.mjs"></script>
+
+
+<input id="input"><input id="foo"><a id="bar"></a></body></html>
